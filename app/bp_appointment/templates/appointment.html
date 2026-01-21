@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block left_column %}
+<div class="filter-card">
+    <h2>Appointment Overview</h2>
+    <p>
+        You are currently viewing the details for appointment <strong>#{{ appointment.appointment_id }}</strong>.
+        This page provides complete information about the booking, including its status, time, professional, and client involved.
+    </p>
+    <a href="{{ url_for('appointment_bp.list_appointments') }}" class="back-link">← Back to All Appointments</a>
+</div>
+{% endblock %}
+
+{% block right_column %}
+<section class="info-box">
+    <h2>Appointment Details</h2>
+    <table class="details-table">
+        <tbody>
+            <tr><th>ID</th><td>{{ appointment.appointment_id }}</td></tr>
+            <tr><th>Status</th><td>{{ appointment.status }}</td></tr>
+            <tr><th>Date</th><td>{{ appointment.date_appoint }}</td></tr>
+            <tr><th>Time</th><td>{{ appointment.time_slot }}</td></tr>
+            <tr><th>Seat Number</th><td>{{ appointment.seat_number }}</td></tr>
+            <tr><th>Client ID</th><td>{{ appointment.client_id }}</td></tr>
+            <tr><th>Client Name</th><td>{{ appointment.client_name }}</td></tr>
+            <tr><th>Professional ID</th><td>{{ appointment.professional_id }}</td></tr>
+            <tr><th>Professional Name</th><td>{{ appointment.professional_name }}</td></tr>
+            <tr><th>Service</th><td>{{ appointment.service_name or "—" }}</td></tr>
+            <tr><th>Cancel Initiator</th><td>{{ appointment.user_cancel_initiator or "None" }}</td></tr>
+        </tbody>
+    </table>
+</section>
+{% endblock %}
+
+{% set hide_form = true %}

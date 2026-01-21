@@ -1,0 +1,148 @@
+:root {
+  --primary: #2c3e50;
+  --accent: #4caf50;
+  --light-bg: #f5f7fa;
+  --card-bg: #ffffff;
+  --font: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  --radius: 12px;
+  --shadow: 0 8px 18px rgba(0, 0, 0, 0.06);
+  --transition: 0.3s ease;
+}
+
+body {
+  background-color: var(--light-bg);
+  font-family: var(--font);
+  color: #333;
+}
+
+.section-title {
+  font-size: 2.2rem;
+  color: var(--primary);
+  text-align: center;
+  margin-bottom: 2rem;
+  border-bottom: 3px solid var(--accent);
+  padding-bottom: 0.5rem;
+}
+
+.section-subtitle {
+  font-size: 1.6rem;
+  color: var(--primary);
+  margin-bottom: 1rem;
+  border-left: 5px solid var(--accent);
+  padding-left: 1rem;
+  margin-top: 2rem;
+}
+
+.admin-section {
+  background-color: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 2rem;
+  margin-bottom: 2rem;
+  transition: box-shadow var(--transition);
+}
+.admin-section:hover {
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+  font-size: 0.95rem;
+}
+
+.admin-table thead {
+  background-color: var(--primary);
+  color: white;
+}
+
+.admin-table th,
+.admin-table td {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+}
+
+.admin-table tbody tr:hover {
+  background-color: #eef8f1;
+}
+
+.appointment-card {
+  background: linear-gradient(135deg, #ffffff, #f8fdf9);
+  border-left: 6px solid var(--accent);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1rem 1.5rem;
+  margin-bottom: 1rem;
+  transition: transform var(--transition);
+}
+.appointment-card:hover {
+  transform: translateY(-3px);
+}
+
+.appointment-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0 0 0;
+}
+
+.appointment-card ul li {
+  margin: 0.3rem 0;
+}
+
+.report-card {
+  background: #ffffff;
+  border-left: 6px solid #ffa726;
+  border-radius: var(--radius);
+  padding: 1rem 1.5rem;
+  margin-bottom: 1rem;
+  box-shadow: var(--shadow);
+  transition: transform var(--transition);
+}
+.report-card:hover {
+  transform: translateY(-2px);
+}
+
+.log-list {
+  list-style: none;
+  padding: 0;
+  margin-top: 1rem;
+}
+
+.log-entry {
+  background-color: var(--card-bg);
+  border-left: 6px solid var(--primary);
+  border-radius: var(--radius);
+  padding: 1rem 1.5rem;
+  margin-bottom: 1rem;
+  box-shadow: var(--shadow);
+  font-size: 0.95rem;
+}
+
+.log-timestamp {
+  font-family: monospace;
+  font-size: 0.85rem;
+  color: #888;
+  display: inline-block;
+  margin-top: 0.3rem;
+}
+
+@media (max-width: 768px) {
+  .section-title,
+  .section-subtitle {
+    font-size: 1.5rem;
+  }
+
+  .admin-table th,
+  .admin-table td {
+    font-size: 0.85rem;
+    padding: 0.5rem;
+  }
+
+  .appointment-card,
+  .report-card,
+  .log-entry {
+    padding: 1rem;
+  }
+}

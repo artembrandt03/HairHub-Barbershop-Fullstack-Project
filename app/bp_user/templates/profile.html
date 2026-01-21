@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% block title %}Profile – Hair Hub{% endblock %}
+
+{% block left_column %}
+    <h1>Hello {{ user.user_name.split('_')[0].capitalize() }}, welcome to your profile tab!</h1>
+    
+    <div class="profile-box">
+        {% if image_exists %}
+            <img src="{{ url_for('static', filename='images/profile_pics/' + user.user_image) }}" alt="Profile Picture" class="profile-pic">
+        {% else %}
+            <img src="{{ url_for('static', filename='images/profile_pics/default_pfp.png') }}" alt="Profile Picture" class="profile-pic">
+        {% endif %}
+    </div>
+
+    <table>
+        <tbody>
+            <tr><td><strong>Username:</strong></td><td>{{ user.user_name }}</td></tr>
+            <tr><td><strong>Email:</strong></td><td>{{ user.email }}</td></tr>
+            <tr><td><strong>Phone:</strong></td><td>{{ user.phone_number }}</td></tr>
+            <tr><td><strong>Address:</strong></td><td>{{ user.address }}</td></tr>
+            <tr><td><strong>Age:</strong></td><td>{{ user.age }}</td></tr>
+            <tr><td><strong>Type:</strong></td><td>{{ user.user_type }}</td></tr>
+            {% if user.is_professional() %}
+                <tr><td><strong>Speciality:</strong></td><td>{{ user.speciality }}</td></tr>
+                <tr><td><strong>Pay Rate:</strong></td><td>${{ user.pay_rate }}</td></tr>
+            {% endif %}
+        </tbody>
+    </table>
+{% endblock %}
+
+{% block right_column %}
+    <div class="form-container">
+        <h2>Edit Your Profile</h2>
+        <form method="POST" enctype="multipart/form-data" action="{{ url_for('user_bp.update_profile') }}">
+            {{ form.hidden_tag() }}
+            <div class="form-group">{{ form.user_name.label }} {{ form.user_name(class="form-input") }}</div>
+            <div class="form-group">{{ form.email.label }} {{ form.email(class="form-input") }}</div>
+            <div class="form-group">{{ form.phone_number.label }} {{ form.phone_number(class="form-input") }}</div>
+            <div class="form-group">{{ form.address.label }} {{ form.address(class="form-input") }}</div>
+            <div class="form-group">{{ form.age.label }} {{ form.age(class="form-input") }}</div>
+            <div class="form-group">{{ form.image.label }} {{ form.image(class="form-input") }}</div>
+            {% if user.is_professional() %}
+                <div class="form-group">
+                    {{ form.pay_rate.label }} {{ form.pay_rate(class="form-input") }}
+                </div>
+                <div class="form-group">
+                    {{ form.speciality.label }} {{ form.speciality(class="form-input") }}
+                </div>
+            {% endif %}
+            <input type="submit" value="Update Info" class="submit-btn">
+        </form>
+    </div>
+
+    <div class="form-container">
+        <h2>Reset Password</h2>
+        <form method="POST" action="{{ url_for('user_bp.reset_password') }}" onsubmit="return confirm('Are you sure you want to reset your password? You will be logged out.')">
+            {{ reset_form.hidden_tag() }}
+            <div class="form-group">{{ reset_form.old_password.label }} {{ reset_form.old_password(class="form-input") }}</div>
+            <div class="form-group">{{ reset_form.new_password.label }} {{ reset_form.new_password(class="form-input") }}</div>
+            <div class="form-group">{{ reset_form.confirm_password.label }} {{ reset_form.confirm_password(class="form-input") }}</div>
+            <input type="submit" value="Reset Password" class="submit-btn">
+        </form>
+    </div>
+{% endblock %}

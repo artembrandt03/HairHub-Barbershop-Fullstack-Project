@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+
+{% block left_column %}
+<div class="filter-card">
+    <h2>Filter Appointments</h2>
+    <form method="get" action="{{ url_for('appointment_bp.my_appointments') }}">
+        <div class="form-group">
+            <label for="status">Status:</label>
+            <select name="status" id="status" class="form-input">
+                <option value="" {% if request.args.get('status', '') == '' %}selected{% endif %}>All</option>
+                <option value="open" {% if request.args.get('status') == 'open' %}selected{% endif %}>Open</option>
+                <option value="closed" {% if request.args.get('status') == 'closed' %}selected{% endif %}>Closed</option>
+                <option value="cancelled" {% if request.args.get('status') == 'cancelled' %}selected{% endif %}>Cancelled</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="professional">Professional:</label>
+            <input type="text" name="professional" id="professional" class="form-input"
+                   placeholder="Enter professional name" value="{{ request.args.get('professional', '') }}">
+        </div>
+
+        <div class="form-group">
+            <label for="client">Client:</label>
+            <input type="text" name="client" id="client" class="form-input"
+                   placeholder="Enter client name" value="{{ request.args.get('client', '') }}">
+        </div>
+
+        <div class="form-group">
+            <label for="sort_by">Sort By:</label>
+            <select name="sort_by" id="sort_by" class="form-input">
+                <option value="date_appoint" {% if request.args.get('sort_by') == 'date_appoint' %}selected{% endif %}>Date</option>
+                <option value="time_slot" {% if request.args.get('sort_by') == 'time_slot' %}selected{% endif %}>Time</option>
+                <option value="status" {% if request.args.get('sort_by') == 'status' %}selected{% endif %}>Status</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="order">Order:</label>
+            <select name="order" id="order" class="form-input">
+                <option value="asc" {% if request.args.get('order') == 'asc' %}selected{% endif %}>Ascending</option>
+                <option value="desc" {% if request.args.get('order') == 'desc' %}selected{% endif %}>Descending</option>
+            </select>
+        </div>
+
+        <button type="submit" class="submit-btn">Apply Filters</button>
+    </form>
+</div>
+{% endblock %}
+
+{% block right_column %}
+<section class="appointment-list">
+    <h2>{{ context['main_heading'] }}</h2>
+    <p class="intro-paragraph">
+        Below is a list of all appointments booked at our barbershop. You can view more details by clicking on the appointment ID.
+    </p>
+    <p class="appointment-count">There are <strong>{{ total_appointments }}</strong> appointments.</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Status</th>
+                <th>Seat</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Professional</th>
+                <th>Client</th>
+                <th>Service</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for appointment in appointments_list %}
+                <tr>
+                    <td><a href="{{ url_for('appointment_bp.modify_appointment', id=appointment.appointment_id) }}">{{ appointment.appointment_id }}</a></td>
+                    <td>{{ appointment.status }}</td>
+                    <td>{{ appointment.seat_number }}</td>
+                    <td>{{ appointment.date_appoint }}</td>
+                    <td>{{ appointment.time_slot }}</td>
+                    <td>{{ appointment.professional_name }}</td>
+                    <td>{{ appointment.client_name }}</td>
+                    <td>{{ appointment.service_name or "—" }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+
+<section class="feedback-section">
+    <h2>Feedback History</h2>
+    {% if feedbacks %}
+    <table class="feedback-table">
+        <thead>
+            <tr>
+                <th>Appointment ID</th>
+                <th>Client Feedback</th>
+                <th>Professional Feedback</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for fb in feedbacks %}
+            <tr>
+                <td>{{ fb.appointment_id }}</td>
+                <td>{{ fb.feedback_client or '—' }}</td>
+                <td>{{ fb.feedback_professional or '—' }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <p>No feedback available yet.</p>
+    {% endif %}
+</section>
+{% endblock %}
+
+{% block form %}
+{% endblock %}

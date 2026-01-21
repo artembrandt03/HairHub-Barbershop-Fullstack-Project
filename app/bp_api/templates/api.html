@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block script %}
+  <script src="{{ url_for('api_bp.static', filename='main.js') }}"></script>
+{% endblock %}
+
+
+{% block left_column %}
+  <h1 class="bold-big">{{ context['title'] }}</h1>
+
+  <ul>
+    <li><a href="#" onclick="loadUsers(); return false;">View All Users</a></li>  
+    <li><a href="#" onclick="loadAppointments(); return false;">View All Appointments</a></li>  
+    <li><a href="#" onclick="loadReports(); return false;">View All Reports</a></li>
+  </ul>
+
+  <section class="list">
+    <h2 class="bold-big">{{ context['main_heading'] }}</h2>
+  
+    <!-- Get User by ID -->
+    <label for="user_id">Get User by ID:</label>
+    <input type="number" id="user_id" min="1" required>
+    <button onclick="getUserById()">Get User</button>
+
+    <!-- Get Appointment by ID -->
+    <label for="appointment_id">Get Appointment by ID:</label>
+    <input type="number" id="appointment_id" min="1" required>
+    <button onclick="getAppointmentById()">Get Appointment</button>
+
+    <!-- Get Report by ID -->
+    <label for="report_id">Get Report by ID:</label>
+    <input type="number" id="report_id" min="1" required>
+    <button onclick="getReportById()">Get Report</button>
+  </section>
+{% endblock %}
+
+{% block right_column %}
+  <section>
+    <h2 class="bold-big">API List</h2>
+    <pre id="userJsonContainer">Click "View All Users/Appointments/reports" to load data...</pre>
+  </section>
+{% endblock %}
+

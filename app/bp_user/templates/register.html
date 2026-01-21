@@ -1,0 +1,120 @@
+{% extends 'base.html' %}
+
+{% block title %}Register – Hair Hub{% endblock %}
+
+{% block left_column %}
+    <div class="info-box">
+        <h1=2>Why Register? 🌟</h2>
+        <ul class="benefits-list">
+            <li>✅ Book appointments with top professionals</li>
+            <li>✅ Leave and receive feedback</li>
+            <li>✅ Manage your profile and preferences</li>
+            <li>✅ Choose from a variety of services</li>
+        </ul>
+        <p class="small-note">Registration is free and only takes a minute!</p>
+        <p style="margin-top: 10px;">Already have an account? <a href="{{ url_for('user_bp.login') }}">Login here</a></p>
+    </div>
+{% endblock %}
+
+{% block right_column %}
+<h2>Register</h2>
+<div class="form-container">
+    <form method="POST">
+        {{ form.hidden_tag() }}
+
+        <div class="form-group">
+            {{ form.user_type.label }}
+            {{ form.user_type(class="form-input", id="user_type") }}
+        </div>
+
+        <div class="form-group" id="pay_rate_group" style="display: none;">
+            {{ form.pay_rate.label }}
+            {{ form.pay_rate(class="form-input") }}
+        </div>
+        
+        <div class="form-group" id="speciality_group" style="display: none;">
+            {{ form.speciality.label }}
+            {{ form.speciality(class="form-input") }}
+        </div>
+
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                const userType = document.getElementById('user_type');
+                const payRateGroup = document.getElementById('pay_rate_group');
+                const specialityGroup = document.getElementById('speciality_group');
+        
+                function toggleFields() {
+                    if (userType.value === 'professional') {
+                        payRateGroup.style.display = 'block';
+                        specialityGroup.style.display = 'block';
+                    } else {
+                        payRateGroup.style.display = 'none';
+                        specialityGroup.style.display = 'none';
+                    }
+                }
+        
+                userType.addEventListener('change', toggleFields);
+                toggleFields();  // Call on page load
+            });
+        </script>
+
+        <div class="form-group">
+            {{ form.user_name.label }}
+            {{ form.user_name(class="form-input") }}
+            {% for error in form.user_name.errors %}
+                <div class="form-errors">{{ error }}</div>
+            {% endfor %}
+        </div>
+
+        <div class="form-group">
+            {{ form.email.label }}
+            {{ form.email(class="form-input") }}
+            {% for error in form.email.errors %}
+                <div class="form-errors">{{ error }}</div>
+            {% endfor %}
+        </div>
+
+        <div class="form-group">
+            {{ form.password.label }}
+            {{ form.password(class="form-input") }}
+            {% for error in form.password.errors %}
+                <div class="form-errors">{{ error }}</div>
+            {% endfor %}
+        </div>
+
+        <div class="form-group">
+            {{ form.confirm_password.label }}
+            {{ form.confirm_password(class="form-input") }}
+            {% for error in form.confirm_password.errors %}
+                <div class="form-errors">{{ error }}</div>
+            {% endfor %}
+        </div>
+
+        <div class="form-group">
+            {{ form.phone_number.label }}
+            {{ form.phone_number(class="form-input") }}
+            {% for error in form.phone_number.errors %}
+                <div class="form-errors">{{ error }}</div>
+            {% endfor %}
+        </div>
+
+        <div class="form-group">
+            {{ form.address.label }}
+            {{ form.address(class="form-input") }}
+            {% for error in form.address.errors %}
+                <div class="form-errors">{{ error }}</div>
+            {% endfor %}
+        </div>
+
+        <div class="form-group">
+            {{ form.age.label }}
+            {{ form.age(class="form-input") }}
+            {% for error in form.age.errors %}
+                <div class="form-errors">{{ error }}</div>
+            {% endfor %}
+        </div>
+
+        <button type="submit" class="submit-btn">Register</button>
+    </form>
+</div>
+{% endblock %}

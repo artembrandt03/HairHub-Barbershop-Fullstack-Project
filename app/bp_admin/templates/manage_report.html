@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block left_column %}
+
+<head>
+  <link rel="stylesheet" href="{{ url_for('bp_admin.static', filename='manage-report.css') }}">
+  <h1 class="section-title">Admin Dashboard</h1>
+</head> 
+
+<h2>Manage Report</h2>
+<form method="post">
+    {{ form.hidden_tag() }}
+
+    <p>{{ form.report_id.label }} {{ form.report_id(class="form-input") }}</p>
+    <p>{{ form.action.label }} {{ form.action(class="form-input") }}</p>
+    <p>{{ form.feedback.label }} {{ form.feedback(class="form-input") }}</p>
+
+    <p>{{ form.submit(class="submit-btn") }}</p>
+</form>
+{% endblock %}
+
+{% block right_column %}
+<h2>All Reports</h2>
+<table class="report-table">
+    <thead>
+        <tr>
+            <th>Report ID</th>
+            <th>Appointment ID</th>
+            <th>Status</th>
+            <th>Client Feedback</th>
+            <th>Professional Feedback</th>
+            <th>Date Submitted</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for r in reports %}
+        <tr>
+            <td>{{ r[0] }}</td>  {# report_id #}
+            <td>{{ r[1] }}</td>  {# appointment_id #}
+            <td>{{ r[2] }}</td>  {# status #}
+            <td>{{ r[5][:100] if r[5] else '—' }}</td>  {# feedback_client #}
+            <td>{{ r[4][:100] if r[4] else '—' }}</td>  {# feedback_professional #}
+            <td>{{ r[3].strftime('%Y-%m-%d %H:%M') if r[3] else 'N/A' }}</td>  {# date_report #}
+        </tr>
+        {% endfor %}
+    </tbody>
+{% endblock %} 

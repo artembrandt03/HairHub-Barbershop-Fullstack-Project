@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block left_column %}
+<head>
+  <link rel="stylesheet" href="{{ url_for('bp_admin.static', filename='admin.css') }}">
+  <h1 class="section-title">Admin Dashboard</h1>
+</head>
+
+
+<section class="admin-section">
+  <h2 class="section-subtitle">Registered Users</h2>
+  <table class="admin-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Username</th>
+        <th>Role</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for u in users %}
+      <tr>
+        <td>{{ u.id }}</td>
+        <td>{{ u.user_name }}</td>
+        <td>{{ u.user_type }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+<section class="admin-section">
+  <h2 class="section-subtitle">Appointments</h2>
+  {% for a in appointments %}
+  <div class="appointment-card">
+    <p><strong>Appointment #{{ a.appointment_id }}</strong> — {{ a.status }}</p>
+    <ul>
+      <li><strong>Client:</strong> {{ a.client_name }}</li>
+      <li><strong>Service:</strong> {{ a.service_name }}</li>
+      <li><strong>Date & Time:</strong> {{ a.date_appoint }} @ {{ a.time_slot }}</li>
+    </ul>
+  </div>
+  {% endfor %}
+</section>
+
+<section class="admin-section">
+  <h2 class="section-subtitle">Reports</h2>
+  {% for r in reports %}
+  <div class="report-card">
+    <p><strong>Report #{{ r.report_id }}</strong> — {{ r.status }}</p>
+    {% if r.feedback_client %}
+      <p><strong>Client Feedback:</strong> {{ r.feedback_client }}</p>
+    {% endif %}
+    {% if r.feedback_professional %}
+      <p><strong>Professional Feedback:</strong> {{ r.feedback_professional }}</p>
+    {% endif %}
+  </div>
+  {% endfor %}
+</section>
+{% endblock %}
+
+{% block right_column %}
+<h2 class="section-subtitle">Admin Logs</h2>
+<ul class="log-list">
+  {% for log in logs %}
+  <li class="log-entry">
+    <span><strong>Admin ID:</strong> {{ log.admin_id }}</span><br>
+    <span><strong>Action:</strong> {{ log.action }}</span><br>
+    <span class="log-timestamp">{{ log.action_time }}</span>
+  </li>
+  {% endfor %}
+</ul>
+{% endblock %}

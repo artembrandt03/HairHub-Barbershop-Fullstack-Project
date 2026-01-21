@@ -1,0 +1,125 @@
+{% extends 'base.html' %}
+
+{% block left_column %}
+<div class="filter-card">
+    <h2>Appointment Management</h2>
+    <p>
+        You're viewing and modifying appointment <strong>#{{ appointment.appointment_id }}</strong>. 
+        You can update details below or change its status.
+    </p>
+    <a href="{{ url_for('appointment_bp.my_appointments') }}" class="back-link">&#8592; Back to My Appointments</a>
+</div>
+{% endblock %}
+
+{% block right_column %}
+<section class="info-box">
+    <h2>Appointment Details</h2>
+    <table class="details-table">
+        <tbody>
+            <tr><th>ID</th><td>{{ appointment.appointment_id }}</td></tr>
+            <tr><th>Status</th><td>{{ appointment.status }}</td></tr>
+            <tr><th>Date</th><td>{{ appointment.date_appoint or "—" }}</td></tr>
+            <tr><th>Time</th><td>{{ appointment.time_slot or "—" }}</td></tr>
+            <tr><th>Seat Number</th><td>{{ appointment.seat_number or "—" }}</td></tr>
+            <tr><th>Service</th><td>{{ appointment.service_name or "—" }}</td></tr>
+            <tr><th>Client ID</th><td>{{ appointment.client_id }}</td></tr>
+            <tr><th>Client Name</th><td>{{ appointment.client_name }}</td></tr>
+            <tr><th>Professional ID</th><td>{{ appointment.professional_id }}</td></tr>
+            <tr><th>Professional Name</th><td>{{ appointment.professional_name }}</td></tr>
+            {% if appointment.status == 'cancelled' and appointment.user_cancel_initiator %}
+                <tr><th>Cancel Initiator</th><td>{{ appointment.user_cancel_initiator }}</td></tr>
+            {% endif %}
+        </tbody>
+    </table>
+
+    {% if appointment.status == "open" %}
+        <!-- Editable Form -->
+        <form method="POST">
+            {{ form.hidden_tag() }}
+
+            <div class="form-group">
+                {{ form.date_appoint.label }}
+                {{ form.date_appoint(class="form-input") }}
+            </div>
+
+            <div class="form-group">
+                {{ form.time_slot.label }}
+                {{ form.time_slot(class="form-input") }}
+            </div>
+
+            <div class="form-group">
+                {{ form.seat_number.label }}
+                {{ form.seat_number(class="form-input") }}
+            </div>
+
+            <div class="form-group">
+                {{ form.service_name.label }}
+                {{ form.service_name(class="form-input") }}
+            </div>
+
+            <button type="submit" class="submit-btn">Save Changes</button>
+        </form>
+
+        <!-- Complete Button -->
+        <form method="POST" action="{{ url_for('appointment_bp.complete_appointment', id=appointment.appointment_id) }}" onsubmit="return confirm('Mark this appointment as complete?');">
+            <button type="submit" class="submit-btn success">Mark as Complete</button>
+        </form>
+
+        <!-- Cancel Button -->
+        <form method="POST" action="{{ url_for('appointment_bp.cancel_appointment', id=appointment.appointment_id) }}" onsubmit="return confirm('Are you sure you want to cancel this appointment?');">
+            <button type="submit" class="submit-btn danger">Cancel Appointment</button>
+        </form>
+
+    {% else %}
+        <p style="margin-top: 15px; font-weight: bold; color: gray;">
+            This appointment is <strong>{{ appointment.status }}</strong> and can no longer be modified.
+        </p>
+
+        {% if appointment.status in ['closed', 'cancelled'] %}
+            {% if has_report %}
+                <button onclick="document.getElementById('editReportModal').style.display='block'" class="submit-btn">Edit Feedback</button>
+            {% else %}
+                <button onclick="document.getElementById('addReportModal').style.display='block'" class="submit-btn">Leave Feedback</button>
+            {% endif %}
+        {% endif %}
+    {% endif %}
+
+    {% if has_report %}
+        <div id="editReportModal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <span onclick="document.getElementById('editReportModal').style.display='none'" class="close">&times;</span>
+            <h3>Edit Feedback</h3>
+            <form method="POST" action="{{ url_for('report_bp.modify_report', report_id=report[0]) }}">
+            <label for="feedback">Your Feedback:</label>
+            <textarea name="feedback" rows="4" cols="50" required>
+        {% if current_user.user_type == 'client' %}
+        {{ report[5] }}
+        {% else %}
+        {{ report[4] }}
+        {% endif %}
+            </textarea>
+            <br><br>
+            <button type="submit" class="submit-btn">Update Feedback</button>
+            </form>
+        </div>
+    </div>
+    {% endif %}
+
+    {% if not has_report and appointment.status in ['closed', 'cancelled'] %}
+        <div id="addReportModal" class="modal" style="display:none;">
+            <div class="modal-content">
+                <span onclick="document.getElementById('addReportModal').style.display='none'" class="close">&times;</span>
+                <h3>Leave Feedback</h3>
+                <form method="POST" action="{{ url_for('report_bp.create_report', appointment_id=appointment.appointment_id) }}">
+                <label for="feedback">Your Feedback:</label>
+                <textarea name="feedback" rows="4" cols="50" required></textarea>
+                <br><br>
+                <button type="submit" class="submit-btn">Submit Feedback</button>
+                </form>
+            </div>
+        </div>
+    {% endif %}
+
+
+</section>
+{% endblock %}

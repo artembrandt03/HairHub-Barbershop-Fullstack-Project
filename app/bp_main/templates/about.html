@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block left_column %}
+    <h1 class="bold-big">About This Project 💼</h1>
+    <p>This website is a final project for our Server-Side Programming course at Dawson College.</p>
+    <p>The project is a fully functional Hair Salon web application built with Flask. It allows clients to book appointments with professionals for services like haircuts, coloring, facials, and more. Professionals and clients can exchange feedback through reports, and administrators manage users and content integrity.</p>
+    <p>It also features user messaging, RESTful API endpoints, and secure role-based access. The application was developed using Flask Blueprints and follows a modular MVC (MVT) architecture. GitLab was used for version control, collaboration, and deployment best practices.</p>
+{% endblock %}
+
+{% block right_column %}
+    <h3>👥 Team Members</h3>
+    <div style="display: flex; gap: 30px; flex-wrap: wrap;">
+        <div style="text-align: center;">
+            <img src="{{ url_for('static', filename='images/profile_pics/default_pfp.png') }}" alt="Artem Brandt" style="width: 100px; border-radius: 50%; margin-bottom: 8px;">
+            <p>Artem Brandt</p>
+        </div>
+        <div style="text-align: center;">
+            <img src="{{ url_for('static', filename='images/profile_pics/default_pfp.png') }}" alt="Byron Yang" style="width: 100px; border-radius: 50%; margin-bottom: 8px;">
+            <p>Byron Yang</p>
+        </div>
+        <div style="text-align: center;">
+            <img src="{{ url_for('static', filename='images/profile_pics/default_pfp.png') }}" alt="Habibullah Safari" style="width: 100px; border-radius: 50%; margin-bottom: 8px;">
+            <p>Habibullah Safari</p>
+        </div>
+    </div>
+
+    <h3>📌 Key Features</h3>
+    <ul>
+        <li>Appointment scheduling with service selection</li>
+        <li>Client and professional user roles with editable profiles</li>
+        <li>Report system for post-appointment feedback</li>
+        <li>Admin dashboard for managing users, appointments, and reports</li>
+        <li>RESTful API services for appointments and users</li>
+        <li>Internal messaging between members</li>
+    </ul>
+
+    <h3>🔧 Technologies Used</h3>
+    <ul>
+        <li>Python & Flask</li>
+        <li>PostgreSQL</li>
+        <li>HTML, CSS (Flexbox), Jinja</li>
+        <li>Flask Blueprints & Forms</li>
+        <li>Docker</li>
+        <li>GitLab (VCS, branching, MRs)</li>
+    </ul>
+{% endblock %}
+
+{% set hide_form = true %}

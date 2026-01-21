@@ -1,0 +1,149 @@
+
+:root {
+  --primary: #2c3e50;
+  --accent: #4caf50;
+  --danger: #e74c3c;
+  --light-bg: #f4f6f9;
+  --white: #ffffff;
+  --radius: 12px;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  --transition: 0.3s ease;
+  --font: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+
+body {
+  background-color: var(--light-bg);
+  font-family: var(--font);
+  margin: 0;
+  padding: 0;
+}
+
+
+h2 {
+  font-size: 1.8rem;
+  color: var(--primary);
+  margin-bottom: 1.2rem;
+}
+
+.section-title {
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  color: white;
+  padding: 1rem 1.5rem;
+  border-top-left-radius: var(--radius);
+  border-top-right-radius: var(--radius);
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+
+.form-section {
+  background-color: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-bottom: 2rem;
+  overflow: hidden;
+}
+
+.form-card {
+  padding: 2rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.2rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+  color: #333;
+}
+
+.form-control {
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius);
+  border: 1px solid #ccc;
+  font-size: 0.95rem;
+  background-color: #fff;
+  transition: border var(--transition), box-shadow var(--transition);
+}
+
+.form-control:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 6px rgba(76, 175, 80, 0.3);
+  outline: none;
+}
+
+
+.btn {
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  border-radius: var(--radius);
+  border: none;
+  cursor: pointer;
+  transition: background-color var(--transition), transform 0.2s ease;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: white;
+}
+
+.btn-success {
+  background-color: var(--accent);
+  color: white;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  opacity: 0.95;
+}
+
+
+.flash-message {
+  padding: 1rem;
+  border-radius: 8px;
+  margin: 0.5rem auto;
+  max-width: 90%;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+.flash-message.success {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.flash-message.error,
+.flash-message.danger {
+  background-color: #f8d7da;
+  color: #721c24;
+}
+
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+
+@media (max-width: 768px) {
+  .form-card {
+    padding: 1.5rem;
+  }
+
+  .form-actions {
+    justify-content: center;
+  }
+
+  h2.section-title {
+    font-size: 1.3rem;
+  }
+}

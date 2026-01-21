@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block left_column %}
+
+<head>
+  <link rel="stylesheet" href="{{ url_for('bp_admin.static', filename='manage_user.css') }}">
+  <h1 class="section-title">Admin Dashboard</h1>
+</head> 
+
+<h2>Manage User</h2>
+<form method="post">
+    {{ form.hidden_tag() }}
+    <p>{{ form.target_user_id.label }} {{ form.target_user_id() }}</p>
+    <p>{{ form.action.label }} {{ form.action() }}</p>
+    <p>{{ form.reason.label }} {{ form.reason(rows=3) }}</p>
+    <p>{{ form.submit(class="btn btn-primary") }}</p>
+</form>
+{% endblock %}
+
+{% block right_column %}
+<div class="form-section">
+    <h2 class="section-title">Create New User</h2>
+    <form method="post" action="{{ url_for('bp_admin.manage_user') }}" class="form-card">
+        {{ create_form.hidden_tag() }}
+
+        <div class="form-group">{{ create_form.user_name.label }} {{ create_form.user_name(class="form-control") }}</div>
+        <div class="form-group">{{ create_form.email.label }} {{ create_form.email(class="form-control") }}</div>
+        <div class="form-group">{{ create_form.password.label }} {{ create_form.password(class="form-control") }}</div>
+        <div class="form-group">{{ create_form.confirm_password.label }} {{ create_form.confirm_password(class="form-control") }}</div>
+        <div class="form-group">{{ create_form.user_type.label }} {{ create_form.user_type(class="form-control") }}</div>
+        <div class="form-group">{{ create_form.phone_number.label }} {{ create_form.phone_number(class="form-control") }}</div>
+        <div class="form-group">{{ create_form.address.label }} {{ create_form.address(class="form-control") }}</div>
+        <div class="form-group">{{ create_form.age.label }} {{ create_form.age(class="form-control") }}</div>
+        <div class="form-group">{{ create_form.pay_rate.label }} {{ create_form.pay_rate(class="form-control") }}</div>
+        <div class="form-group">{{ create_form.speciality.label }} {{ create_form.speciality(class="form-control") }}</div>
+
+        <div class="form-actions">
+            {{ create_form.submit(class="btn btn-success") }}
+        </div>
+    </form>
+</div>
+{% endblock %}

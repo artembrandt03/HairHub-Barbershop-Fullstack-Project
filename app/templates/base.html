@@ -1,0 +1,96 @@
+<!-- base.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Hair Hub{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/page.css') }}">
+</head>
+<body>
+    <header>
+        <div class="top-bar">
+            <a href="{{ url_for('main_bp.home') }}">
+                <img src="{{ url_for('static', filename='images/HairHubLogo.png') }}" alt="Logo" class="page-icon">
+            </a>
+            <nav class="navbar-sections">
+                <!-- Block 1: Logo already exists, nothing to change -->
+            
+                <!-- Block 2: Public tabs -->
+                <ul class="nav-main">
+                    
+                    <li><a href="{{ url_for('main_bp.home') }}">Home</a></li>
+                    <li><a href="{{ url_for('main_bp.about') }}">About</a></li>
+                    <li><a href="{{ url_for('api_bp.main') }}">Api</a></li>
+                    <li><a href="{{ url_for('appointment_bp.list_appointments') }}">Appointments</a></li>
+                    {% if current_user.is_authenticated and current_user.user_type in ['admin_appoint', 'super'] %}
+                        <li><a href="{{ url_for('bp_admin.manage_appointments') }}">Manage Appointments</a></li>
+                    {% endif %}
+                    {% if current_user.is_authenticated and current_user.user_type == 'admin_appoint' or current_user.user_type == 'super' %}
+                        <li><a href="{{ url_for('bp_admin.manage_report') }}">Manage Reports</a></li>
+                    {% endif %}
+                    {% if current_user.is_authenticated and current_user.user_type == 'admin_user' or current_user.user_type == 'super' %}
+                        <li><a href="{{ url_for('bp_admin.manage_user') }}">Manage Users</a></li>
+                    {% endif %}
+                    {% if current_user.is_authenticated and current_user.user_type == 'admin_user' or current_user.user_type == 'super' or current_user.user_type == 'admin_appoint' %}
+                        <li><a href="{{ url_for('bp_admin.dashboard')}}"> Admin Dashboard </a> </li>
+                    {% endif %}
+                    {% if current_user.user_type == 'super' %}
+                        <li><a href="{{ url_for('bp_admin.promote_user') }}">Promote User</a></li>
+                    {% endif %}
+                </ul>
+            
+                <!-- Block 3: Authenticated-only tabs -->
+                {% if current_user.is_authenticated and current_user.user_type == 'client' or current_user.user_type == 'professional' %}
+                <ul class="nav-auth-wrapper">
+                    <li><a href="{{ url_for('appointment_bp.new_appointment') }}">Create Appointment</a></li>
+                    <li><a href="{{ url_for('appointment_bp.my_appointments') }}">My Appointments</a></li>
+                </ul>
+                {% endif %}
+            
+                <!-- Block 4: Right-aligned user buttons -->
+                <ul class="nav-user">
+                    {% if current_user.is_authenticated %}
+                        <li><a href="{{ url_for('user_bp.profile') }}">Profile</a></li>
+                        <li><a href="{{ url_for('user_bp.logout') }}">Logout</a></li>
+                    {% else %}
+                        <li><a href="{{ url_for('user_bp.login') }}">Login</a></li>
+                        <li><a href="{{ url_for('user_bp.register') }}">Register</a></li>
+                    {% endif %}
+                </ul>
+            </nav>
+        </div>
+
+        <div class="flash-container">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="flash-message {{ category }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+        </div>
+    </header>
+
+    <main>
+        <div class="left-column">
+            {% block left_column %}{% endblock %}
+        </div>
+        <div class="right-column">
+            {% if not hide_list %}
+                <div class="right-list">
+                    {% block right_column %}{% endblock %}
+                </div>
+            {% endif %}
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        {% block footer %}
+        &copy; {{ current_year or 2025 }} Hair Hub – All rights reserved.
+        {% endblock %}
+    </footer>
+
+    {% block script %}{% endblock %}
+</body>
+</html>
